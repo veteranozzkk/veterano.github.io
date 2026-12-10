@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝐕𝐄𝐓𝐄𝐑𝐀𝐍𝐎 𝑫𝑬𝑽</title>
+    <link rel="stylesheet" href="style.css?v=14">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+
+    <div id="tela-entrada">
+        <div class="caixa-entrada">
+            <button onclick="iniciarSite()">ENTRAR NO VETERANO</button>
+        </div>
+    </div>
+
+    <video autoplay muted loop playsinline webkit-playsinline preload="auto" id="video-fundo">
+        <source src="midia/sasuke.mp4" type="video/mp4">
+    </video>
+
+    <audio id="musica-fundo" loop preload="auto">
+        <source src="midia/musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="btn-som" onclick="alternarSom()">SOM: ON</button>
+
+    <main class="conteudo">
+        <h1>𝐕𝐄𝐓𝐄𝐑𝐀𝐍𝐎 𝑫𝑬𝑽</h1>
+        <p class="frase">Já vi estações mudarem, promessas se desfazerem ao vento e muitos se perderem na pressa de chegar a algum lugar. Como quem carrega a história de um clã inteiro no olhar, o tempo me ensinou que a verdadeira grandeza não mora no barulho da multidão, mas na paz profunda de quem já atravessou a própria escuridão e aprendeu a caminhar em silêncio.</p>
+    </main>
+
+    <footer class="rodape">by Veterano</footer>
+
+    <script>
+        const musica = document.getElementById('musica-fundo');
+        const video = document.getElementById('video-fundo');
+        const btnSom = document.getElementById('btn-som');
+        let intervaloVolume;
+
+        musica.volume = 0;
+
+        // Garante loop infinito forçado no celular sem congelar no final
+        video.addEventListener('ended', function() {
+            video.currentTime = 0;
+            video.play();
+        });
+
+        function iniciarSite() {
+            const tela = document.getElementById('tela-entrada');
+            tela.style.opacity = '0';
+            setTimeout(() => { tela.style.display = 'none'; }, 600);
+            
+            video.play();
+
+            musica.volume = 0.01;
+            musica.play();
+
+            let vol = 0.01;
+            intervaloVolume = setInterval(() => {
+                if (vol < 0.65) {
+                    vol += 0.01;
+                    musica.volume = Number(vol.toFixed(2));
+                } else {
+                    clearInterval(intervaloVolume);
+                }
+            }, 180);
+        }
+
+        function alternarSom() {
+            clearInterval(intervaloVolume);
+            if (musica.paused) {
+                musica.volume = 0.65;
+                musica.play();
+                btnSom.innerText = 'SOM: ON';
+            } else {
+                musica.pause();
+                btnSom.innerText = 'SOM: OFF';
+            }
+        }
+    </script>
+</body>
+</html>
