@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>VETERANO DEV</title>
+  <link rel="stylesheet" href="style.css?v=50">
+    <script>
+    const linkFonte = document.createElement('link');
+    linkFonte.rel = 'stylesheet';
+    linkFonte.href = 'https://' + 'fonts.googleapis.' + 'com/css2?family=' + 'Space+Grotesk:wght@300;400;500;700&display=swap';
+    document.head.appendChild(linkFonte);
+  </script>
+
+</head>
+<body>
+
+  <div id="tela-entrada">
+    <div class="caixa-entrada">
+      <button onclick="iniciarSite()">ENTRAR NO VETERANO</button>
+    </div>
+  </div>
+
+  <header class="topo-fixo">
+    <div class="status-badge">
+      <span class="ponto-online"></span> ONLINE
+    </div>
+    <button id="btn-som" onclick="alternarSom()">SOM: ON</button>
+  </header>
+
+  <audio id="musica-fundo" loop preload="auto">
+    <source src="midia/musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <section class="secao-principal">
+    <h1>VETERANO DEV</h1>
+    <p class="frase"><span id="texto-digitado"></span><span class="cursor">|</span></p>
+
+    <div class="botoes-acao" id="botoes-acao">
+      <button class="btn-outline" onclick="abrirModal('modal-projetos')">PROJETOS</button>
+      <button class="btn-outline" onclick="abrirModal('modal-sobre')">HABILIDADES</button>
+      <a href="#ferramenta-email" class="btn-outline">GERAR E-MAIL</a>
+    </div>
+  </section>
+
+  <section class="secao-video">
+    <div class="moldura-video" id="moldura-video">
+      <video autoplay muted loop playsinline webkit-playsinline preload="auto" id="video-fundo">
+        <source src="midia/sasuke.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+
+  <section class="secao-ferramenta" id="ferramenta-email">
+    <div class="painel-email">
+      <div class="painel-topo">
+      <div class="painel-topo">
+  <h2>VETERANO VAI GERAR O E-MAIL PRA VC</h2>
+  <span class="tag-seguranca">DESCARTÁVEL & ANÔNIMO</span>
+</div>
+
+   <p class="painel-desc">Gere um endereço de e-mail temporário para cadastros rápidos sem expor sua caixa pessoal.</p>
+
+      <div class="barra-endereco">
+        <input type="text" id="campo-email" value="Gerando endereço..." readonly>
+        <div class="grupo-botoes-email">
+          <button class="btn-acao" onclick="copiarEmail()" id="btn-copiar">COPIAR</button>
+          <button class="btn-acao btn-secundario" onclick="gerarNovoEmail()" id="btn-novo">NOVO</button>
+        </div>
+      </div>
+
+      <div class="inbox-header">
+        <span>ENTRADA (<span id="contador-msgs">0</span>)</span>
+        <button class="btn-atualizar" onclick="verificarMensagens()">↻ ATUALIZAR</button>
+      </div>
+
+      <div class="lista-mensagens" id="lista-mensagens">
+        <div class="inbox-vazio">Aguardando recebimento de e-mails...</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-fundo" id="modal-leitura" onclick="fecharModalFora(event, 'modal-leitura')">
+    <div class="modal-caixa">
+      <button class="btn-fechar" onclick="fecharModal('modal-leitura')">X</button>
+      <h2 id="leitura-assunto">Assunto do E-mail</h2>
+      <p class="remetente-info" id="leitura-de">De: remetente@exemplo.com</p>
+      <div class="corpo-email" id="leitura-corpo">Carregando mensagem...</div>
+    </div>
+  </div>
+
+  <div class="modal-fundo" id="modal-projetos" onclick="fecharModalFora(event, 'modal-projetos')">
+    <div class="modal-caixa">
+      <button class="btn-fechar" onclick="fecharModal('modal-projetos')">X</button>
+      <h2>MEUS PROJETOS</h2>
+      <div class="lista-cards">
+        <div class="card-item">
+          <h3>01. Veterano Temp Mail</h3>
+          <p>Gerador de e-mails descartáveis integrado com leitura em tempo real.</p>
+        </div>
+        <div class="card-item">
+          <h3>02. Automação & Scripts</h3>
+          <p>Ferramentas criadas via linha de comando para otimizar tarefas diárias.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-fundo" id="modal-sobre" onclick="fecharModalFora(event, 'modal-sobre')">
+    <div class="modal-caixa">
+      <button class="btn-fechar" onclick="fecharModal('modal-sobre')">X</button>
+      <h2>STACK & HABILIDADES</h2>
+      <p class="modal-desc">Desenvolvimento focado em código limpo, privacidade e soluções diretas.</p>
+      <div class="tags-skills">
+        <span>HTML5</span>
+        <span>CSS3</span>
+        <span>JAVASCRIPT</span>
+        <span>REST API</span>
+        <span>CMD / TERMINAL</span>
+      </div>
+    </div>
+  </div>
+
+  <footer class="rodape">by Veterano</footer>
+
+  <script>
+    const musica = document.getElementById('musica-fundo');
+    const video = document.getElementById('video-fundo');
+    const btnSom = document.getElementById('btn-som');
+    let intervaloVolume;
+
+    const fraseCompleta = "Já vi estações mudarem, promessas se desfazerem ao vento e muitos se perderem na pressa de chegar a algum lugar. Como quem carrega a história de um clã inteiro no olhar, o tempo me ensinou que a verdadeira grandeza não mora no barulho da multidão, mas na paz profunda de quem já atravessou a própria escuridão e aprendeu a caminhar em silêncio.";
+
+    musica.volume = 0;
+    video.muted = true;
+
+    video.addEventListener('ended', function() {
+      video.currentTime = 0;
+      video.play();
+    });
+
+    function digitarTexto(texto, elementoId, velocidade) {
+      const elemento = document.getElementById(elementoId);
+      elemento.innerHTML = "";
+      let index = 0;
+
+      const intervaloTexto = setInterval(() => {
+        if (index < texto.length) {
+          elemento.innerHTML += texto.charAt(index);
+          index++;
+        } else {
+          clearInterval(intervaloTexto);
+          document.getElementById('botoes-acao').classList.add('visivel');
+        }
+      }, velocidade);
+    }
+
+    function iniciarSite() {
+      const tela = document.getElementById('tela-entrada');
+      tela.style.opacity = '0';
+      setTimeout(() => { tela.style.display = 'none'; }, 600);
+
+      video.muted = true;
+      video.play();
+
+      musica.volume = 0.01;
+      musica.play();
+
+      let vol = 0.01;
+      intervaloVolume = setInterval(() => {
+        if (vol < 0.05) {
+          vol += 0.01;
+          musica.volume = Number(vol.toFixed(2));
+        } else {
+          clearInterval(intervaloVolume);
+        }
+      }, 100);
+
+      setTimeout(() => {
+        digitarTexto(fraseCompleta, 'texto-digitado', 45);
+      }, 600);
+
+      gerarNovoEmail();
+    }
+
+    function alternarSom() {
+      clearInterval(intervaloVolume);
+      if (musica.paused) {
+        musica.volume = 0.05;
+        musica.play();
+        btnSom.innerText = 'SOM: ON';
+      } else {
+        musica.pause();
+        btnSom.innerText = 'SOM: OFF';
+      }
+    }
+
+    function abrirModal(id) {
+      document.getElementById(id).style.display = 'flex';
+    }
+
+    function fecharModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    function fecharModalFora(event, id) {
+      if (event.target.id === id) {
+        fecharModal(id);
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      const moldura = document.getElementById('moldura-video');
+      const posicao = moldura.getBoundingClientRect().top;
+      const alturaTela = window.innerHeight;
+
+      if (posicao < alturaTela - 60) {
+        moldura.classList.add('aparecer');
+      }
+    });
+
+       let sidToken = "";
+    let intervaloInbox = null;
+    const API_GM = "https://" + "api.guerrillamail." + "com/ajax.php";
+
+    async function gerarNovoEmail() {
+      const campo = document.getElementById('campo-email');
+      const lista = document.getElementById('lista-mensagens');
+      campo.value = "Gerando endereço...";
+      lista.innerHTML = '<div class="inbox-vazio">Aguardando recebimento de e-mails...</div>';
+      document.getElementById('contador-msgs').innerText = "0";
+
+      if (intervaloInbox) clearInterval(intervaloInbox);
+
+      try {
+        const res = await fetch(`${API_GM}?f=get_email_address&lang=pt`);
+        const dados = await res.json();
+
+        sidToken = dados.sid_token;
+        const num = Math.floor(1000 + Math.random() * 9000);
+        const userNovo = "veterano" + num;
+        const res2 = await fetch(`${API_GM}?f=set_email_user&email_user=${userNovo}&lang=pt&sid_token=${sidToken}`);
+        const dados2 = await res2.json();
+        campo.value = dados2.email_addr || (userNovo + "@guerrillamailblock.com");
+        verificarMensagens();
+        intervaloInbox = setInterval(verificarMensagens, 6000);
+      } catch (e) {
+        campo.value = "Erro: " + e.message;
+      }
+    }
+
+    async function verificarMensagens() {
+      if (!sidToken) return;
+
+      try {
+        const res = await fetch(`${API_GM}?f=get_email_list&offset=0&sid_token=${sidToken}`);
+        const dados = await res.json();
+        const mensagens = (dados.list || []).filter(m => !m.mail_from.includes("guerrillamail"));
+
+        document.getElementById('contador-msgs').innerText = mensagens.length;
+        const lista = document.getElementById('lista-mensagens');
+
+        if (mensagens.length === 0) {
+          lista.innerHTML = '<div class="inbox-vazio">Nenhuma mensagem ainda. Verificando automaticamente...</div>';
+          return;
+        }
+
+        lista.innerHTML = "";
+        mensagens.forEach(msg => {
+          const item = document.createElement('div');
+          item.className = 'msg-item';
+          item.innerHTML = `
+            <div class="msg-remetente">${msg.mail_from}</div>
+            <div class="msg-assunto">${msg.mail_subject || '(Sem assunto)'}</div>
+          `;
+          item.onclick = () => lerMensagem(msg.mail_id);
+          lista.appendChild(item);
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function lerMensagem(id) {
+      abrirModal('modal-leitura');
+      document.getElementById('leitura-assunto').innerText = "Carregando...";
+      document.getElementById('leitura-de').innerText = "";
+      document.getElementById('leitura-corpo').innerText = "Buscando conteúdo...";
+
+      try {
+        const res = await fetch(`${API_GM}?f=fetch_email&email_id=${id}&sid_token=${sidToken}`);
+        const msg = await res.json();
+
+        document.getElementById('leitura-assunto').innerText = msg.mail_subject || "(Sem assunto)";
+        document.getElementById('leitura-de').innerText = `De: ${msg.mail_from}`;
+        
+        // Remove tags HTML caso o e-mail venha formatado, deixando o texto limpo
+        const tempDiv = document.createElement("div");
+        tempDiv.innerHTML = msg.mail_body || "";
+        document.getElementById('leitura-corpo').innerText = tempDiv.innerText || tempDiv.textContent || "Mensagem sem conteúdo.";
+      } catch (e) {
+        document.getElementById('leitura-corpo').innerText = "Erro ao abrir mensagem.";
+      }
+    }
+
+    function copiarEmail() {
+      const campo = document.getElementById('campo-email');
+      if (!campo.value || campo.value.includes("Gerando") || campo.value.includes("Erro")) return;
+
+      navigator.clipboard.writeText(campo.value);
+      const btn = document.getElementById('btn-copiar');
+      btn.innerText = "COPIADO!";
+      setTimeout(() => { btn.innerText = "COPIAR"; }, 2000);
+    }
+  </script>
+
+</body>
+</html>
+
+

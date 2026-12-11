@@ -13,7 +13,7 @@
   </script>
 
 </head>
-<body>
+<body><canvas id="bg-pts" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0"></canvas>
 
   <div id="tela-entrada">
     <div class="caixa-entrada">
@@ -121,7 +121,7 @@
     </div>
   </div>
 
-  <footer class="rodape">by Veterano</footer>
+  <div style="display:flex;justify-content:center;padding:10px 0 30px;position:relative;z-index:2"><canvas id="sasuke-px" width="96" height="96" style="image-rendering:pixelated"></canvas></div><footer class="rodape" style="position:relative;z-index:2">by Veterano // dev em aprendizagem</footer>
 
   <script>
     const musica = document.getElementById('musica-fundo');
@@ -312,7 +312,9 @@
       btn.innerText = "COPIADO!";
       setTimeout(() => { btn.innerText = "COPIAR"; }, 2000);
     }
-  </script>
+  
+const cb=document.getElementById('bg-pts');if(cb){const xb=cb.getContext('2d');let w=cb.width=innerWidth,h=cb.height=innerHeight;onresize=()=>{w=cb.width=innerWidth;h=cb.height=innerHeight};const ps=Array.from({length:90},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+0.4,v:Math.random()*0.3+0.08,a:Math.random()*0.6+0.2}));(function loop(){xb.clearRect(0,0,w,h);for(let p of ps){xb.fillStyle='rgba(255,255,255,'+p.a+')';xb.beginPath();xb.arc(p.x,p.y,p.r,0,6.28);xb.fill();p.y-=p.v;if(p.y<0){p.y=h;p.x=Math.random()*w}}requestAnimationFrame(loop)})()}const cs=document.getElementById('sasuke-px');if(cs){const xs=cs.getContext('2d'),g=['....KKKKKKKK....','....KKKKKKKKK...','..KKKKKKKKKKKK..','...KKKKKKKKKKKK.','.KKKPPPPPPPPKKK.','.KKPPRPPPPPRPPKK','.KKPPPPPPPPPPPKK','..KKPPPPPPPPKK..','....BBBBBBBB....','..BBBBWWWWBBBB..','.BBBBWWWWWWBBBB.','.PPBBWWWWWWBBPP.','.PP.BBBBBBBB.PP.','....DDDDDDDD....','....DDD..DDD....','....SSS..SSS....'],m={K:'#16161d',P:'#f1c29b',R:'#ff1e1e',B:'#252a40',W:'#e6e6e6',D:'#1a1d2e',S:'#111111'};let f=0;(function ds(){xs.clearRect(0,0,96,96);const oy=Math.sin(f*0.18)*4,ox=Math.cos(f*0.09)*3,e=Math.sin(f*0.15)>0?'#ff1e1e':'#8a0000';xs.fillStyle='rgba(138,43,226,'+(0.14+Math.sin(f*0.1)*0.07)+')';xs.beginPath();xs.arc(48+ox,52+oy,34,0,6.28);xs.fill();for(let y=0;y<16;y++)for(let x=0;x<16;x++){const l=g[y][x];if(l!='.'){xs.fillStyle=l=='R'?e:m[l];xs.fillRect(8+ox+x*5,8+oy+y*5,5,5)}}f++;requestAnimationFrame(ds)})()}
+</script>
 
 </body>
 </html>
