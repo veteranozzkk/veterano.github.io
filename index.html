@@ -237,8 +237,11 @@
         const dados = await res.json();
 
         sidToken = dados.sid_token;
-        campo.value = dados.email_addr;
-
+        const num = Math.floor(1000 + Math.random() * 9000);
+        const userNovo = "veterano" + num;
+        const res2 = await fetch(`${API_GM}?f=set_email_user&email_user=${userNovo}&lang=pt&sid_token=${sidToken}`);
+        const dados2 = await res2.json();
+        campo.value = dados2.email_addr || (userNovo + "@guerrillamailblock.com");
         verificarMensagens();
         intervaloInbox = setInterval(verificarMensagens, 6000);
       } catch (e) {
